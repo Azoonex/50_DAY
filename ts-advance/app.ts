@@ -8,7 +8,7 @@ function palindromeNum(x: number): Boolean {
 }
 
 const resultPalindrome = palindromeNum(0);
-console.log(resultPalindrome);
+// console.log(resultPalindrome);
 
 // Median of Two Sorted Arrays
 
@@ -21,7 +21,7 @@ console.log(resultPalindrome);
 
 function findMedianSortedArrays(nums1: number[], nums2: number[]) {
   const integrate = nums1.concat(nums2);
-  console.log(integrate);
+  // console.log(integrate);
 
   integrate.sort();
 
@@ -55,7 +55,7 @@ function convert(s: string, numRows: number) {
   return rows.join("");
 }
 
-console.log(convert("PAYPALISHIRING", 3));
+// console.log(convert("PAYPALISHIRING", 3));
 
 function twoSum(array: number[], target: number) {
   let mapOfNumbers: Record<string, number> = {};
@@ -76,7 +76,7 @@ function twoSum(array: number[], target: number) {
   }
   return twoIndexes;
 }
-console.log(twoSum([5, 3, 5, 8], 13));
+// console.log(twoSum([5, 3, 5, 8], 13));
 
 // console.log(Math.sign(-4))
 // console.log(Math.sign(0))
@@ -101,7 +101,7 @@ function twoPointers(nums: number[], target: number) {
 let nums = [3, 2, 4];
 let target = 6;
 
-console.log("two sum", twoPointers(nums, target));
+// console.log("two sum", twoPointers(nums, target));
 
 class Solution {
   hasDuplicate(nums: number[]) {
@@ -132,11 +132,58 @@ class Solution {
       result.push(group.sort());
     }
 
-    return result.sort((a, b) => a[0].localeCompare(b[0]));
+    return result.sort((a, b) => {
+      return a[0].localeCompare(b[0]);
+    });
+  }
+  topKFrequent(nums: number[], k: number) {
+    const map = new Map<number, number>();
+    for (const num of nums) {
+      map.set(num, (map.get(num) || 0) + 1);
+    }
+    const asArray = Array.from(map.entries());
+    console.log("asArray", asArray);
+
+    const result = asArray.filter((item) => item[1] < k);
+
+    asArray.sort((a, b) => b[1] - a[1]);
+    console.log(result);
+
+    return asArray.slice(0, k).map((item) => item[0]);
+  }
+  twoSum(nums: number[], target: number) {
+    const map = new Map();
+    for (let i = 0; i < nums.length; i++) {
+      let neededNumber = target - nums[i];
+      if (map.has(neededNumber)) {
+        return [i, map.get(neededNumber)];
+      }
+      map.set(nums[i], i);
+    }
+    return [];
+  }
+  isAnagram(s: string, t: string) {
+    if(s.length !== t.length){
+      return false
+    }
+    const result = [];
+    for (const char of s) {
+      if (t.includes(char)) {
+        result.push(true);
+      } else {
+        result.push(false);
+      }
+    }
+    return result.every(is => is === true);
   }
 }
 const solution = new Solution();
-console.log(solution.hasDuplicate([1, 2, 3, 4, 5, 1, 2]));
-console.log(
-  solution.groupAnagrams(["act", "pots", "tops", "cat", "stop", "hat"]),
-);
+// const topK = solution.twoSum([3, 4, 5, 6], 8);
+const isAnagram = solution.isAnagram("jam", "jar");
+
+console.log(isAnagram);
+// console.log(solution.hasDuplicate([1, 2, 3, 4, 5, 1, 2]));
+// console.log(
+//   solution.groupAnagrams(["act", "pots", "tops", "cat", "stop", "hat"]),
+// );
+//  [ 1, 2 ] / [ 2, 2 ] / [ 3, 1 ] / [ 4, 1 ], [ 5, 1 ]
