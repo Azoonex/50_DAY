@@ -83,6 +83,155 @@ function reverse<T>(list: T[]): T[] {
   console.log("list", list.slice(1));
   return [...reverse(list.slice(list.length - 1)), list[1]];
 }
-const resultReverse = reverse([1, 2, 3, 4, 5, 6]);
-console.log("resultREverse", resultReverse);
+// const resultReverse = reverse([1, 2, 3, 4, 5, 6]);
+// console.log("resultREverse", resultReverse);
 // Call Stack / Base case
+
+function sum2(list: number[], acc: number): number {
+  if (list.length === 0) return acc;
+
+  return sum2(list.slice(1), acc + list[0]);
+}
+
+const result2 = sum2([1, 3, 5, 2, 78, 2], 2);
+
+console.log("result2", result2);
+
+function reverse2<T>(list: number[], acc: T[]): T[] {
+  if (list.length === 0) return acc;
+  return reverse2(list.slice(1), [acc[0], ...acc]);
+}
+
+const resultReverse = reverse2([1, 3, 5, 2, 78, 2], [3, 1, 3, 54]);
+console.log("resultReverse", resultReverse);
+
+type NestedArrayT = (number | NestedArrayT)[];
+
+function flatten(arr: NestedArrayT) {
+  const out: number[] = [];
+  for (const item of arr) {
+    if (Array.isArray(item)) out.push(...flatten(item));
+    else out.push(item);
+  }
+  return out;
+}
+
+interface Category {
+  title: string;
+  children?: Category[];
+}
+
+const tree: Category = {
+  title: "دیجیتال",
+  children: [
+    {
+      title: "موبایل",
+      children: [{ title: "آیفون" }, { title: "سامسونگ" }],
+    },
+    {
+      title: "لپ‌تاپ",
+    },
+  ],
+};
+
+class CollectPath {
+  public collect(node: Category, prefix: string = ""): string[] {
+    const path = prefix ? `${prefix} > ${node.title}` : node.title;
+    if (!node.children?.length) return [path];
+    return node.children.flatMap((c) => this.collect(c, path));
+  }
+}
+
+const CollectArray = new CollectPath();
+const collectArr = CollectArray.collect(tree);
+
+console.log(collectArr);
+
+type DotNotation<T, Prefix extends string = ""> = T extends object
+  ? {
+      [K in keyof T & string]:
+        | (Prefix extends "" ? K : `${Prefix}.${K}`)
+        | DotNotation<T[K], Prefix extends "" ? K : `${Prefix}.${K}`>;
+    }[keyof T & string]
+  : never;
+
+// تستش کنیم:
+interface UserSettings {
+  theme: "dark" | "light";
+  user: {
+    profile: {
+      name: string;
+      age: number;
+    };
+    settings: {
+      notifications: boolean;
+    };
+  };
+}
+
+type ValidPaths = DotNotation<UserSettings>;
+
+function identity(value: any): any {
+  return value;
+}
+
+function identity2<T>(value: T): T {
+  return value;
+}
+console.log(identity2("string"));
+
+const newPerson = <TPerson>(person: TPerson): TPerson => {
+  return person;
+};
+
+const pair = <T>(first: T, second: T): [T, T] => {
+  return [first, second];
+};
+
+// This fun is warning
+function getLength<T extends string>(value: T): number {
+  return value.length;
+}
+
+// bast practice
+function getLen<T extends { length: number }>(value: T): number {
+  return value.length;
+}
+
+getLen([1, 2, 3]);
+
+function getProperty<T, K extends keyof T>(object: T, key: K): T[K] {
+  return object[key];
+}
+
+const user2 = {
+  name: "Ava",
+  age: 28,
+  active: true,
+};
+
+const name2 = getProperty(user2, "name"); // string
+const age = getProperty(user2, "age");
+
+const getMax = (a: number, b: number) => Math.max(a, b);
+
+console.log(
+  "[1,2,3,4,5].reduce(getMax,30)",
+  [1, 2, 3, 4, 5].reduce(getMax, 30),
+);
+console.log(Math.min(Infinity));
+const objects = [{ x: 1 }, { x: 2 }, { x: 3 }];
+
+const sumResult = objects.reduce((acc, curr) => acc + curr.x, 0);
+
+const pipe =
+  <T>(...functions: T[]) =>
+  (initialValue: number) =>
+    functions.reduce((acc, fn: any) => fn(acc), initialValue);
+
+const double = (x: number) => 2 * x;
+const triple = (x: number) => 3 * x;
+
+const multiply6 = pipe(double, triple);
+
+console.log("double", multiply6(6));
