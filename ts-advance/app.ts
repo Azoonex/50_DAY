@@ -95,7 +95,7 @@ function sum2(list: number[], acc: number): number {
 
 const result2 = sum2([1, 3, 5, 2, 78, 2], 2);
 
-console.log("result2", result2);
+// console.log("result2", result2);
 
 function reverse2<T>(list: number[], acc: T[]): T[] {
   if (list.length === 0) return acc;
@@ -103,7 +103,7 @@ function reverse2<T>(list: number[], acc: T[]): T[] {
 }
 
 const resultReverse = reverse2([1, 3, 5, 2, 78, 2], [3, 1, 3, 54]);
-console.log("resultReverse", resultReverse);
+// console.log("resultReverse", resultReverse);
 
 type NestedArrayT = (number | NestedArrayT)[];
 
@@ -145,7 +145,7 @@ class CollectPath {
 const CollectArray = new CollectPath();
 const collectArr = CollectArray.collect(tree);
 
-console.log(collectArr);
+// console.log(collectArr);
 
 type DotNotation<T, Prefix extends string = ""> = T extends object
   ? {
@@ -178,7 +178,7 @@ function identity(value: any): any {
 function identity2<T>(value: T): T {
   return value;
 }
-console.log(identity2("string"));
+// console.log(identity2("string"));
 
 const newPerson = <TPerson>(person: TPerson): TPerson => {
   return person;
@@ -234,4 +234,63 @@ const triple = (x: number) => 3 * x;
 
 const multiply6 = pipe(double, triple);
 
-console.log("double", multiply6(6));
+// console.log("double", multiply6(6));
+
+function isValidSudoku(board: string[][]) {
+  board;
+}
+
+class SolutionTwo {
+  isValidSudoku(board: string[][]): boolean {
+    const rows: Set<string>[] = Array.from({ length: 9 }, () => new Set());
+    const cols: Set<string>[] = Array.from({ length: 9 }, () => new Set());
+    const boxes: Set<string>[] = Array.from({ length: 9 }, () => new Set());
+
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const val = board[r][c];
+        if (val === ".") {
+          continue;
+        }
+        // console.log(val);
+        const boxIndex = Math.floor(r / 3) * 3 + Math.floor(c / 3);
+
+        if (rows[r].has(val) || cols[c].has(val) || boxes[boxIndex].has(val)) {
+          return false;
+        }
+
+        rows[r].add(val);
+        cols[c].add(val);
+        boxes[boxIndex].add(val);
+      }
+    }
+    return true;
+  }
+
+  longestConsecutive(nums: number[]): number {
+    const checkConsecutive = new Set();
+    let consecutive = 0;
+    for (let x = 0; x < nums.length; x++) {
+      checkConsecutive.add(nums[x]);
+      if () {
+        consecutive += 1;
+      }
+    }
+    return consecutive;
+  }
+}
+
+const solutionTwo = new SolutionTwo();
+solutionTwo.isValidSudoku([
+  ["1", "2", ".", ".", "3", ".", ".", ".", "."],
+  ["4", ".", ".", "5", ".", ".", ".", ".", "."],
+  [".", "9", "8", ".", ".", ".", ".", ".", "3"],
+  ["5", ".", ".", ".", "6", ".", ".", ".", "4"],
+  [".", ".", ".", "8", ".", "3", ".", ".", "5"],
+  ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
+  [".", ".", ".", ".", ".", ".", "2", ".", "."],
+  [".", ".", ".", "4", "1", "9", ".", ".", "8"],
+  [".", ".", ".", ".", "8", ".", ".", "7", "9"],
+]);
+
+console.log(solutionTwo.longestConsecutive([4, 3, 2, 1]));
