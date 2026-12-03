@@ -268,15 +268,33 @@ class SolutionTwo {
   }
 
   longestConsecutive(nums: number[]): number {
-    const checkConsecutive = new Set();
-    let consecutive = 0;
-    for (let x = 0; x < nums.length; x++) {
-      checkConsecutive.add(nums[x]);
-      if () {
-        consecutive += 1;
+    const checkConsecutive = new Set(nums);
+    let longSet = 0;
+
+    for (const num of checkConsecutive) {
+      if (!checkConsecutive.has(num - 1)) {
+        let currentNum = num;
+        let currentLength = 1;
+
+        while (checkConsecutive.has(currentNum + 1)) {
+          currentNum += 1;
+          currentLength += 1;
+        }
+        longSet = Math.max(currentNum, currentLength);
       }
     }
-    return consecutive;
+    return longSet;
+  }
+  hasDuplicate(nums: number[]) {
+    const numSet = new Set<number>();
+
+    for (const num of nums) {
+      if (numSet.has(num)) {
+        return true;
+      }
+      numSet.add(num);
+    }
+    return false;
   }
 }
 
@@ -293,4 +311,5 @@ solutionTwo.isValidSudoku([
   [".", ".", ".", ".", "8", ".", ".", "7", "9"],
 ]);
 
-console.log(solutionTwo.longestConsecutive([4, 3, 2, 1]));
+// console.log(solutionTwo.longestConsecutive([4, 3, 2, 1]));
+console.log(solutionTwo.hasDuplicate([1, 2, 3, 4]));
