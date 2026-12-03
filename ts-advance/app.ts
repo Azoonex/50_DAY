@@ -219,7 +219,7 @@ console.log(
   "[1,2,3,4,5].reduce(getMax,30)",
   [1, 2, 3, 4, 5].reduce(getMax, 30),
 );
-console.log(Math.min(Infinity));
+// console.log(Math.min(Infinity));
 const objects = [{ x: 1 }, { x: 2 }, { x: 3 }];
 
 const sumResult = objects.reduce((acc, curr) => acc + curr.x, 0);
@@ -239,6 +239,8 @@ const multiply6 = pipe(double, triple);
 function isValidSudoku(board: string[][]) {
   board;
 }
+
+console.log("---------------------------------------");
 
 class SolutionTwo {
   isValidSudoku(board: string[][]): boolean {
@@ -285,20 +287,22 @@ class SolutionTwo {
     }
     return longSet;
   }
+
   hasDuplicate(nums: number[]) {
-    const numSet = new Set<number>();
+    const uniqueNums: Array<number> = [];
 
     for (const num of nums) {
-      if (numSet.has(num)) {
-        return true;
+      if (!uniqueNums.includes(num)) {
+        uniqueNums.push(num);
+      }else {
+        return true
       }
-      numSet.add(num);
     }
     return false;
   }
 }
 
-const solutionTwo = new SolutionTwo();
+export const solutionTwo = new SolutionTwo();
 solutionTwo.isValidSudoku([
   ["1", "2", ".", ".", "3", ".", ".", ".", "."],
   ["4", ".", ".", "5", ".", ".", ".", ".", "."],
@@ -312,4 +316,4 @@ solutionTwo.isValidSudoku([
 ]);
 
 // console.log(solutionTwo.longestConsecutive([4, 3, 2, 1]));
-console.log(solutionTwo.hasDuplicate([1, 2, 3, 4]));
+console.log(solutionTwo.hasDuplicate([3, 1]));
