@@ -294,26 +294,121 @@ class SolutionTwo {
     for (const num of nums) {
       if (!uniqueNums.includes(num)) {
         uniqueNums.push(num);
-      }else {
-        return true
+      } else {
+        return true;
       }
     }
     return false;
   }
+
+  isValid(s: string): boolean {
+    const stack: string[] = [];
+    const pairs: Record<string, string> = {
+      ")": "(",
+      "]": "[",
+      "}": "{",
+    };
+
+    for (const char of s) {
+      if (char === "[" || char === "(" || char === "{") {
+        stack.push(char);
+        continue;
+      }
+
+      if (stack.length === 0) {
+        return false;
+      }
+
+      const lastOpen = stack.pop();
+
+      if (lastOpen !== pairs[char]) {
+        return false;
+      }
+    }
+    return stack.length === 0;
+  }
 }
 
-export const solutionTwo = new SolutionTwo();
-solutionTwo.isValidSudoku([
-  ["1", "2", ".", ".", "3", ".", ".", ".", "."],
-  ["4", ".", ".", "5", ".", ".", ".", ".", "."],
-  [".", "9", "8", ".", ".", ".", ".", ".", "3"],
-  ["5", ".", ".", ".", "6", ".", ".", ".", "4"],
-  [".", ".", ".", "8", ".", "3", ".", ".", "5"],
-  ["7", ".", ".", ".", "2", ".", ".", ".", "6"],
-  [".", ".", ".", ".", ".", ".", "2", ".", "."],
-  [".", ".", ".", "4", "1", "9", ".", ".", "8"],
-  [".", ".", ".", ".", "8", ".", ".", "7", "9"],
-]);
+const validParentheses = new SolutionTwo().isValid("[{}()");
 
-// console.log(solutionTwo.longestConsecutive([4, 3, 2, 1]));
-console.log(solutionTwo.hasDuplicate([3, 1]));
+// console.log(validParentheses);
+
+// class MinStack {
+//   private minStack: number[] = [];
+//   private stack: number[] = [];
+//   constructor() {}
+
+//   /**
+//    * @param {number} val
+//    * @return {void}
+//    */
+//   push(val: number): void {
+//     if (this.stack.length === 0) {
+//       this.stack.push(val);
+//       return;
+//     }
+
+//     this.stack.push(val);
+//     if (this.minStack.length - 1 < val) {
+//       this.minStack.push(val);
+//     }
+//     console.log(this.minStack);
+//   }
+
+//   /**
+//    * @return {void}
+//    */
+//   pop(): void {
+//     if (this.stack.length === 0) return;
+//     const remove = this.stack.pop();
+
+//     if (remove === this.minStack[this.minStack.length - 1]) {
+//       this.stack.pop();
+//     }
+//   }
+
+//   /**
+//    * @return {number}
+//    */
+//   top(): number {
+//     return this.stack[this.stack.length - 1];
+//   }
+
+//   /**
+//    * @return {number}
+//    */
+//   getMin(): number {
+//     return this.stack[0];
+//   }
+// }
+
+// const minStack = new MinStack();
+// minStack.push(1);
+// minStack.push(2);
+// minStack.push(0);
+// minStack.getMin(); // return 0
+// minStack.pop();
+// minStack.top(); // return 2
+// minStack.getMin();
+
+class SolutionThree {
+  /**
+   * @param {string[]} tokens
+   * @return {number}
+   */
+  evalRPN(tokens: string[]): number {
+    const stack: string[] = [];
+
+    for (const key of tokens) {
+      if (!isNaN(Number(key))) {
+        stack.push(key);
+      }else {
+        stack.push(key)
+      }
+    }
+    console.log(stack)
+  }
+}
+
+const SThree = new SolutionThree();
+const evalRpn = SThree.evalRPN(["1", "2", "+", "3", "*", "4", "-"]);
