@@ -398,17 +398,39 @@ class SolutionThree {
    */
   evalRPN(tokens: string[]): number {
     const stack: string[] = [];
+    let resultFi = 0;
 
     for (const key of tokens) {
       if (!isNaN(Number(key))) {
         stack.push(key);
-      }else {
-        stack.push(key)
+      } else {
+        const first = stack.pop();
+        const second = stack.pop();
+
+        switch (key) {
+          case "+":
+            resultFi = Number(first) + Number(second);
+            stack.push(String(resultFi));
+            break;
+          case "*":
+            resultFi = Number(first) * Number(second);
+            stack.push(String(resultFi));
+            break;
+          case "-":
+            resultFi = Number(first) - Number(second);
+            stack.push(String(resultFi));
+            break;
+          case "/":
+            resultFi = Number(first) / Number(second);
+            stack.push(String(resultFi));
+            break;
+        }
       }
     }
-    console.log(stack)
+    console.log(Math.abs(resultFi));
+    return resultFi;
   }
 }
 
 const SThree = new SolutionThree();
-const evalRpn = SThree.evalRPN(["1", "2", "+", "3", "*", "4", "-"]);
+const evalRpn = SThree.evalRPN(["4", "13", "5", "/", "+"]);
