@@ -392,43 +392,34 @@ const validParentheses = new SolutionTwo().isValid("[{}()");
 // minStack.getMin();
 
 class SolutionThree {
-  /**
-   * @param {string[]} tokens
-   * @return {number}
-   */
   evalRPN(tokens: string[]): number {
-    const stack: string[] = [];
-    let resultFi = 0;
+    const stack: number[] = [];
 
-    for (const key of tokens) {
-      if (!isNaN(Number(key))) {
-        stack.push(key);
-      } else {
-        const first = stack.pop();
-        const second = stack.pop();
+    for (const token of tokens) {
+      if (token === "+" || token === "-" || token === "*" || token === "/") {
+        const b = stack.pop()!;
+        const a = stack.pop()!;
 
-        switch (key) {
+        switch (token) {
           case "+":
-            resultFi = Number(first) + Number(second);
-            stack.push(String(resultFi));
-            break;
-          case "*":
-            resultFi = Number(first) * Number(second);
-            stack.push(String(resultFi));
+            stack.push(a + b);
             break;
           case "-":
-            resultFi = Number(first) - Number(second);
-            stack.push(String(resultFi));
+            stack.push(a - b);
+            break;
+          case "*":
+            stack.push(a * b);
             break;
           case "/":
-            resultFi = Number(first) / Number(second);
-            stack.push(String(resultFi));
+            // گرد کردن به سمت صفر
+            stack.push(Math.trunc(a / b));
             break;
         }
+      } else {
+        stack.push(Number(token));
       }
     }
-    console.log(Math.abs(resultFi));
-    return resultFi;
+    return stack.pop()!;
   }
 }
 
