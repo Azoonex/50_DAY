@@ -421,7 +421,17 @@ class SolutionThree {
     }
     return stack.pop()!;
   }
+
+  dailyTemperatures(temperatures: number[]): number[] {
+    const stack = [];
+
+    // for()
+
+  }
 }
 
 const SThree = new SolutionThree();
 const evalRpn = SThree.evalRPN(["4", "13", "5", "/", "+"]);
+const dailyTemperature = SThree.dailyTemperatures([30, 38, 30, 36, 35, 40, 28]);
+
+console.log("dailyTemperature", dailyTemperature);
